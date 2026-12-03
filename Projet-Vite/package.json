@@ -1,0 +1,14 @@
+{
+  "name": "teleprompteur-temoignage-ln-ia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/preparer-medias.mjs && vite",
+    "build": "node scripts/preparer-medias.mjs && vite build && node scripts/exporter-html.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  }
+}

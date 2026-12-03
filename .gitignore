@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tmp/
+Projet-Vite/public/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101923">
+    <meta name="description" content="Téléprompteur chronométré du témoignage d’Abderrahman El Hisse pour Hicham Chalabi et l’École Marocaine de Coaching.">
+    <title>Téléprompteur · Témoignage LN-IA</title>
+    <link rel="icon" href="./logo-LN-IA.png">
+  </head>
+  <body>
+    <div class="application">
+      <header class="barre-haute">
+        <div class="identite">
+          <span class="signature">LN-IA</span>
+          <div class="intitule">
+            <p class="nom-outil">Téléprompteur</p>
+            <p class="titre-temoignage">Ce que le coaching a changé dans ma façon d’enseigner</p>
+          </div>
+        </div>
+        <div class="outils">
+          <div class="taille" role="group" aria-label="Taille du texte">
+            <button id="diminuer" type="button" aria-label="Réduire la taille du texte">A−</button>
+            <button id="agrandir" type="button" aria-label="Agrandir la taille du texte">A+</button>
+          </div>
+          <button id="plein-ecran" type="button" aria-pressed="false">Plein écran</button>
+        </div>
+      </header>
+
+      <div class="espace-lecture">
+        <aside class="parcours" aria-label="Parcours du témoignage">
+          <div class="parcours-entete">
+            <h2>Parcours · durées</h2>
+            <span id="duree-parcours"></span>
+          </div>
+          <nav id="sequences" class="sequences" aria-label="Accéder à un écran"></nav>
+          <div class="raccourcis" aria-label="Raccourcis clavier">
+            <p><kbd>←</kbd> <kbd>→</kbd> Changer d’écran</p>
+            <p><kbd>Espace</kbd> Démarrer ou faire une pause</p>
+            <p><kbd>F</kbd> Plein écran</p>
+            <p><kbd>Échap</kbd> Quitter le plein écran</p>
+          </div>
+        </aside>
+
+        <main class="scene" aria-labelledby="titre-ecran">
+          <header class="scene-entete">
+            <div>
+              <p id="etape" class="etape"></p>
+              <h1 id="titre-ecran"></h1>
+            </div>
+            <div class="repere-temps">
+              <span class="repere-libelle">Repère de passage</span>
+              <span id="fenetre" class="chiffres"></span>
+              <span id="duree-ecran" class="repere-libelle"></span>
+            </div>
+          </header>
+          <div id="lecture" class="lecture" tabindex="0" aria-label="Texte à lire et repères de prise">
+            <div id="texte" class="texte" aria-label="Texte à prononcer"></div>
+            <div class="indications" aria-label="Repères de tournage">
+              <div class="indication">
+                <p class="indication-titre">Voix et pauses</p>
+                <p id="rythme"></p>
+              </div>
+              <div class="indication">
+                <p class="indication-titre">Enchaînement</p>
+                <p id="transition"></p>
+              </div>
+            </div>
+          </div>
+          <div id="annonce" class="visuellement-masque" role="status"></div>
+        </main>
+      </div>
+
+      <footer class="barre-basse">
+        <div class="chronos">
+          <div class="chrono-prise">
+            <p id="statut-prise">Temps de prise</p>
+            <p class="temps-prise chiffres"><strong id="temps-prise">00:00</strong><span> / <span id="objectif"></span></span></p>
+            <progress id="progression" value="0" aria-label="Progression du temps de prise"></progress>
+          </div>
+          <div id="chrono-ecran" class="chrono-ecran">
+            <p id="statut-ecran">Durée de l’écran</p>
+            <strong id="temps-ecran" class="chiffres"></strong>
+          </div>
+        </div>
+
+        <nav class="commandes" aria-label="Commandes de lecture">
+          <button id="precedent" type="button">Précédent</button>
+          <button id="lecture-pause" class="bouton-principal" type="button">Démarrer</button>
+          <button id="suivant" type="button">Suivant</button>
+        </nav>
+
+        <div class="reglages">
+          <div class="modes" role="group" aria-label="Mode de défilement">
+            <button type="button" data-mode="manuel" aria-pressed="true" title="Vous choisissez quand changer d’écran">Manuel</button>
+            <button type="button" data-mode="auto" aria-pressed="false" title="Les écrans se succèdent selon le minutage">Automatique</button>
+          </div>
+          <button id="recommencer" class="recommencer" type="button">Recommencer</button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
